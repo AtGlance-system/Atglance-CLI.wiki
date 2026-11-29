@@ -1,0 +1,1 @@
+AtGlance CLI · [Repository](https://github.com/AtGlance-system/Atglance-CLI) · [Packages](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages) · [Changelog](Changelog) · [Management Console](https://github.com/AtGlance-system/atGlance) · MIT licence
