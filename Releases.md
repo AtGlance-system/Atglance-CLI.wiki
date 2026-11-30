@@ -1,26 +1,81 @@
 # Releases
 
 Every published package of the atglance CLI, in the repository under
-[packages/](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages). Each release folder has a `SHA256SUMS` file.
+[packages/](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages). Each release folder has a `SHA256SUMS` file. From 3.1.0 the files are in one
+subfolder per operating system (`linux/`, `windows/`, `mac/`), each with its own `SHA256SUMS`; the release folder
+also has a `SHA256SUMS` for all files (paths such as `linux/atglance_3.1.0_amd64.deb`).
 
 Download one file:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/<version>/<file>
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/<version>/<file>                 # 2.2.0 and older
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/<linux|windows|mac>/<file> # 3.1.0
 ```
 
-Check every downloaded file of a release at once:
+Check the downloaded files of a release (details: [Install](Install#check-the-download)):
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/<version>/SHA256SUMS
+# Linux
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
+
+# macOS
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/SHA256SUMS
+grep darwin_arm64 SHA256SUMS | shasum -a 256 -c
+```
+
+```powershell
+# Windows: compare with the line for the file in windows/SHA256SUMS
+(Get-FileHash .tglance_3.1.0_windows_amd64.zip -Algorithm SHA256).Hash.ToLower()
 ```
 
 Install: [Install](Install). Going back: [Upgrade and downgrade](Upgrade-and-Downgrade#downgrade). What changed: [Changelog](Changelog).
 
+## 3.1.0
+
+Current release (2026-11-30). Linux, Windows and macOS; the agent for the console's Agent Monitoring (Management
+Console 3.0.0), monitoring controls from the console, `.rpm` for 32-bit ARM. The 32-bit ARM builds run on ARMv6
+and ARMv7 (Raspberry Pi 1 and Zero included). The macOS binaries are not signed: see [Install](Install#macos).
+
+[Folder](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/3.1.0) · [SHA256SUMS (all files)](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/SHA256SUMS) · [What each file is](https://github.com/AtGlance-system/Atglance-CLI/blob/main/packages/3.1.0/README.md)
+
+### 3.1.0 Linux
+
+[Folder](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/3.1.0/linux) · [SHA256SUMS](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/SHA256SUMS)
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [`atglance-3.1.0-1.aarch64.rpm`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance-3.1.0-1.aarch64.rpm) | 2.6 MB | `3e2c6da7db47bb45fcf8251ba4d7471245f93c0f64ff45313f6f8c770e261f5f` |
+| [`atglance-3.1.0-1.armv7hl.rpm`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance-3.1.0-1.armv7hl.rpm) | 2.6 MB | `6c5f0e6345f3cf6cebe888f67ac23299602ba05a28dc5c847359b044b85db09a` |
+| [`atglance-3.1.0-1.x86_64.rpm`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance-3.1.0-1.x86_64.rpm) | 3.0 MB | `72ab35234619006d237f03fd95afd4da2e1246d36aa0c9ae6567f7b2302b1882` |
+| [`atglance_3.1.0_amd64.deb`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_amd64.deb) | 3.0 MB | `6a445f20691340d9d6f0a2d82c339b7dd23efefa27c471b84ba7accce1f6841b` |
+| [`atglance_3.1.0_arm64.deb`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_arm64.deb) | 2.6 MB | `ba5837d2968d75a45c9d256eebf9f55a48e973f5b9c0c4038889620d9038a988` |
+| [`atglance_3.1.0_armhf.deb`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_armhf.deb) | 2.6 MB | `463c74f0386780afb700f719c33bf4acc25e47161176421dde6105f2cefa2d45` |
+| [`atglance_3.1.0_linux_amd64.tar.gz`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_linux_amd64.tar.gz) | 3.2 MB | `afec300a7310fc21188c6844d94d55c7d8a3b61e061cb06e39181f2b2c6db986` |
+| [`atglance_3.1.0_linux_arm.tar.gz`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_linux_arm.tar.gz) | 3.0 MB | `c33f00c460276b59b773d6167dcff7487b06e1a77189baee13321c7f379a3228` |
+| [`atglance_3.1.0_linux_arm64.tar.gz`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/linux/atglance_3.1.0_linux_arm64.tar.gz) | 2.9 MB | `53bd506aabefcbdf3e2f297cbf3f82358053ef5da71c0f1548efb03a933a536c` |
+
+### 3.1.0 Windows
+
+[Folder](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/3.1.0/windows) · [SHA256SUMS](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/windows/SHA256SUMS)
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [`atglance_3.1.0_windows_amd64.zip`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/windows/atglance_3.1.0_windows_amd64.zip) | 3.3 MB | `ffecfeea3970cc06571e875b29a44f9e4a77685f4a87cab1de557eba120633a5` |
+| [`atglance_3.1.0_windows_arm64.zip`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/windows/atglance_3.1.0_windows_arm64.zip) | 3.0 MB | `dc2c19680ff6d00b1c98330a6d3e898be61c9f6a6dd18a43e2eeea3ada30581e` |
+
+### 3.1.0 macOS
+
+[Folder](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/3.1.0/mac) · [SHA256SUMS](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/SHA256SUMS)
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [`atglance_3.1.0_darwin_amd64.tar.gz`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/atglance_3.1.0_darwin_amd64.tar.gz) | 3.2 MB | `7ce0dbd36ec2e3dcd6e5ba9225e4c584a056bd6fdb7bc4edb5050c47a78558be` |
+| [`atglance_3.1.0_darwin_arm64.tar.gz`](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/3.1.0/mac/atglance_3.1.0_darwin_arm64.tar.gz) | 3.0 MB | `0c69072be53ac10af021fdd3cad462a231e4bff82b00a7143f2fadcaead64782` |
+
 ## 2.2.0
 
-Current release (2026-11-10). Application and system services in separate sections, `--type`.
+Application and system services in separate sections, `--type` (2026-11-10).
 
 [Folder](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/2.2.0) · [SHA256SUMS](https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/main/packages/2.2.0/SHA256SUMS)
 
