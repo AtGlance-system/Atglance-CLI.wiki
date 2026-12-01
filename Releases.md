@@ -26,7 +26,7 @@ grep darwin_arm64 SHA256SUMS | shasum -a 256 -c
 
 ```powershell
 # Windows: compare with the line for the file in windows/SHA256SUMS
-(Get-FileHash .tglance_3.1.0_windows_amd64.zip -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\atglance_3.1.0_windows_amd64.zip -Algorithm SHA256).Hash.ToLower()
 ```
 
 Install: [Install](Install). Going back: [Upgrade and downgrade](Upgrade-and-Downgrade#downgrade). What changed: [Changelog](Changelog).
