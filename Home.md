@@ -20,6 +20,10 @@ system: [linux](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packag
 [mac](https://github.com/AtGlance-system/Atglance-CLI/tree/main/packages/3.1.0/mac). Files and SHA-256:
 [Releases](Releases). What changed: [Changelog](Changelog).
 
+**Next: 4.0.0** (pre-release): a Windows installer (`atglance-setup`), `install.sh` for Linux and macOS, the
+console URL at install time, a sandboxed agent service and Go 1.26.12. See [Install](Install#40-installers-pre-release)
+and [Changelog](Changelog#400-pre-release-2026-12-24).
+
 ![atglance status: application and system services with state, uptime, ports and health](https://atglance.live/screenshots/cli/cli-status.png)
 
 ## Start here

@@ -133,6 +133,42 @@ SHA-256 first.
 
 On macOS use the CLI for the agent and the console commands; see [AGENT.md](Agent#macos).
 
+## 4.0 installers (pre-release)
+
+The **4.0.0** packages are a pre-release on the branch [`Version4.0.0-cli-packages`](https://github.com/AtGlance-system/Atglance-CLI/tree/Version4.0.0-cli-packages/packages/4.0.0): use that name in
+place of `main` in the download addresses. Each package can store the console URL during the install, so the
+first `atglance login` asks only for the API key. Give the API gateway address (port 8002 or your own domain);
+the web console port 8000 is refused.
+
+```bash
+# Debian, Ubuntu, Raspberry Pi OS
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/Version4.0.0-cli-packages/packages/4.0.0/linux/atglance_4.0.0_amd64.deb
+sudo ATGLANCE_CONSOLE_URL=https://console.example.com:8002 apt-get install -y ./atglance_4.0.0_amd64.deb
+
+# RHEL, Rocky, Alma, Fedora
+sudo ATGLANCE_CONSOLE_URL=https://console.example.com:8002 rpm -Uvh atglance-4.0.0-1.x86_64.rpm
+
+# Any other Linux, and macOS (darwin_amd64, darwin_arm64): install.sh in the .tar.gz
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/Version4.0.0-cli-packages/packages/4.0.0/linux/atglance_4.0.0_linux_amd64.tar.gz
+tar -xzf atglance_4.0.0_linux_amd64.tar.gz
+sudo ./atglance_4.0.0_linux_amd64/install.sh --console-url https://console.example.com:8002
+```
+
+`install.sh` options: `--console-url URL`, `--agent` (install and start the agent), `--prefix DIR` (default
+`/usr/local`), `--dry-run`, `--quiet`, `--uninstall [--purge]` (later from `/usr/local/share/atglance/install.sh`).
+Exit codes: 0 done, 1 failed, 2 usage error, 3 unsupported system.
+
+```powershell
+# Windows 10/11, Windows Server 2022+ (amd64, arm64 or 386). Double-click, or silent:
+.\atglance-setup_4.0.0_windows_amd64.exe /quiet /console-url=https://console.example.com:8002
+# Remove (add --purge to delete the settings too)
+& "C:\Program Files\AtGlance\atglance-setup.exe" --uninstall
+```
+
+The setup exe also takes `--agent` and `--dry-run`. It asks for administrator rights itself and refuses to run
+over the MSI. After upgrading a Linux host that runs the agent, run `sudo atglance agent install` once to get the
+sandboxed service.
+
 ## Check the download
 
 Compare the SHA-256 of your download before installing. Each OS folder has its own `SHA256SUMS`;

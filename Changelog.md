@@ -1,5 +1,47 @@
 # Changelog
 
+## 4.0.0 (pre-release, 2026-12-24)
+
+Not released yet: the packages are on the branch
+[`Version4.0.0-cli-packages`](https://github.com/AtGlance-system/Atglance-CLI/tree/Version4.0.0-cli-packages/packages/4.0.0) (rebuilt 2026-12-25 from commit `bfa41c384a1f`, not signed, no MSI). They
+move to `main` with the release. The current release stays 3.1.0.
+
+**New**
+
+- **Windows installer `atglance-setup_4.0.0_windows_<arch>.exe`** (`amd64`, `arm64`, `386`): one exe that installs
+  `atglance.exe` to `C:\Program Files\AtGlance`, adds it to the system PATH and to Settings › Apps, and stores the
+  console URL given with `--console-url URL` (or asked for when double-clicked). `--quiet` (or `/S`) for Intune,
+  GPO and scripts, `--agent`, `--dry-run`, `--uninstall [--purge]`; `/console-url=URL` works too. Windows 10 and
+  11 and Windows Server 2022 and later; refused before Windows 10 (exit 3); Server 2016 and 2019 get a warning.
+  It asks for administrator rights itself and refuses to run over the MSI.
+- **32-bit Windows build** (`windows_386`: exe, ZIP and setup) for 32-bit Windows 10.
+- **Linux and macOS installer `install.sh`** in each `.tar.gz`: installs `atglance` to `/usr/local/bin`
+  (`--prefix DIR`) with the man page and bash completion, stores the console URL (`--console-url URL` or
+  `ATGLANCE_CONSOLE_URL`), keeps a running agent running, `--agent`, `--dry-run`, `--quiet`,
+  `--uninstall [--purge]`. On macOS it removes the quarantine flag. It refuses to install over the `.deb` or
+  `.rpm`.
+- **`.deb` and `.rpm` take the console URL** from `ATGLANCE_CONSOLE_URL` at install time. Without the variable
+  nothing changes; a wrong URL prints a warning and the package stays installed.
+- `atglance login --server URL --server-only` stores only the console URL (the console is not contacted).
+- `atglance --version` prints the version and `commit: <sha>`; `version --json` adds a `commit` field.
+- **Sandboxed agent service on Linux.** The systemd unit keeps the agent root but takes away the rest
+  (`ProtectSystem=strict`, a syscall filter, two capabilities). `systemd-analyze security atglance-agent` goes from
+  9.0 (UNSAFE) to 2.5 (OK). Run `sudo atglance agent install` once after upgrading to get it.
+- **Staged agent updates under systemd**: the new binary is checked and installed before the next start; a
+  failed install never stops the agent.
+
+**Fixed**
+
+- `config backup --local` still uploads the file when the local copy cannot be written (exit 1).
+- `check --scheduled` on a host that was never logged in prints `no stored keys to check`.
+- `security events` with a filter the console refuses exits 2 (usage error).
+- The 1.x flag `--restore` maps to `config restore`.
+- The agent log says why a WebSocket handshake failed with 502, 503 or 504.
+
+**Security**
+
+- Built with **Go 1.26.12** (was 1.26.11): six `net/http` and `mime/multipart` fixes, including CVE-2026-97053.
+
 ## 3.1.0 (2026-11-30)
 
 The first 3.x release in this repository. It includes everything from 3.0.0 (below): the **agent** for the

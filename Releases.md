@@ -31,6 +31,19 @@ grep darwin_arm64 SHA256SUMS | shasum -a 256 -c
 
 Install: [Install](Install). Going back: [Upgrade and downgrade](Upgrade-and-Downgrade#downgrade). What changed: [Changelog](Changelog).
 
+## 4.0.0 (pre-release)
+
+Built 2026-12-24, rebuilt 2026-12-25 from commit `bfa41c384a1f` with Go 1.26.12. Not released yet: the 25 files
+are on the branch [`Version4.0.0-cli-packages`](https://github.com/AtGlance-system/Atglance-CLI/tree/Version4.0.0-cli-packages/packages/4.0.0), not on `main`, and the console's agent update still
+offers 3.1.0. Linux `.deb`/`.rpm`/`.tar.gz` (with `install.sh`), macOS `.tar.gz` (with `install.sh`, not
+signed), Windows `.zip`, plain `.exe` and the new `atglance-setup` installer (`amd64`, `arm64`, `386`). No MSI.
+Files, purposes and SHA-256: [packages/4.0.0/README.md](https://github.com/AtGlance-system/Atglance-CLI/blob/Version4.0.0-cli-packages/packages/4.0.0/README.md).
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/AtGlance-system/Atglance-CLI/Version4.0.0-cli-packages/packages/4.0.0/linux/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
 ## 3.1.0
 
 Current release (2026-11-30). Linux, Windows and macOS; the agent for the console's Agent Monitoring (Management
